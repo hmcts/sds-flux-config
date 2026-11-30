@@ -16,5 +16,5 @@ spec:
   values:
     nodejs:
       memoryRequests: "512Mi"
-      image: hmctsprod.azurecr.io/toffee/frontend:prod-87e54cd-20261130150722 #{"$imagepolicy": "flux-system:toffee-frontend"}
+      image: hmctsprod.azurecr.io/toffee/frontend:prod-9c152f7-20261130150814 #{"$imagepolicy": "flux-system:toffee-frontend"}
       disableTraefikTls: true
