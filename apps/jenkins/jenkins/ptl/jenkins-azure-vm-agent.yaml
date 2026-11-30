@@ -128,9 +128,9 @@ spec:
                                 regexExpression: "^CourtFinesPrivateConfig/initialise-pr-database(?:/.*)?$"
                                 checkShortName: false
                       # Do not inherit the shared PTL or development identity.
-                      enableUAMI: false
+                      enableUAMI: true
                       enableMSI: false
-                      uamiID: ""
+                      uamiID: /subscriptions/6c4d2513-a873-41b4-afdd-b05a33206631/resourceGroups/managed-identities-ptl-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/jenkins-courtfines-private-config-mi
                       # Override the shared initialisation, which copies an SSH
                       # private key and grants Docker membership.
                       initScript: |
@@ -147,8 +147,7 @@ spec:
                             exit 1
                           fi
                         done
-                        # Complete only after the dedicated identity is provisioned.
-                        managed_identity_client_id=""
+                        managed_identity_client_id="2468f756-60da-406d-a960-11f5e7af6e29"
                         if [[ ! "$managed_identity_client_id" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
                           echo 'Configure the approved dedicated managed identity client UUID before activation.' >&2
                           exit 1
