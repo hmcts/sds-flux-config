@@ -36,7 +36,7 @@ spec:
         ARM_PULL_FEATURE_FLAG_LOGS_ENABLED: false
         ARM_RPO_TOTAL_CATCHUP_HOURS: 12
         ARM_RPO_TOTAL_CATCHUP_MAX_HOURS_ENDING_POINT: 24
-        ARM_DOWN_FOR_MAINTENANCE: false
+        ARM_DOWN_FOR_MAINTENANCE: true
         ARM_API_VERSION: v5_2
     function:
       image: hmctsprod.azurecr.io/darts/api:pr-3535-517a1fc-20261110160337 #{"$imagepolicy": "flux-system:darts-api-demo"}
@@ -49,5 +49,5 @@ spec:
         ARM_RPO_FEATURE_FLAG_LOGS_ENABLED: true
         DETS_TO_ARM_PUSH_FEATURE_FLAG_LOGS_ENABLED: true
         ARM_PULL_FEATURE_FLAG_LOGS_ENABLED: true
-        ARM_DOWN_FOR_MAINTENANCE: false
+        ARM_DOWN_FOR_MAINTENANCE: true
         ARM_API_VERSION: v5_2
