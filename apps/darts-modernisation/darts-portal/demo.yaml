@@ -7,7 +7,7 @@ spec:
   releaseName: darts-portal
   values:
     nodejs:
-      image: hmctsprod.azurecr.io/darts/portal:prod-9e283d1-20261130082509 # {"$imagepolicy": "flux-system:darts-portal"}
+      image: hmctsprod.azurecr.io/darts/portal:pr-2683-79801cb-20261130083834 # {"$imagepolicy": "flux-system:darts-portal-demo"}
       ingressHost: darts.demo.apps.hmcts.net
       environment:
         RESTART_ME: '001'
@@ -15,3 +15,4 @@ spec:
         DARTS_PORTAL_ALLOW_STUB_DATA: true
         MANUAL_DELETION_ENABLED: true
         EVENT_OBFUSCATION_ENABLED: true
+        ARM_DOWN_FOR_MAINTENANCE: true
