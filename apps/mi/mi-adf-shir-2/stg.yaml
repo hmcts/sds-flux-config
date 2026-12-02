@@ -6,6 +6,9 @@ metadata:
 spec:
   releaseName: mi-adf-shir-2
   values:
+    additionalEnv:
+      # CVE-2026-114938 (Java4Shell) mitigation - RMI-4154 (SHIR loads the JVM via JNI, so JAVA_TOOL_OPTIONS; heap kept from image default)
+      JAVA_TOOL_OPTIONS: "-Xms1024m -Xmx2048m -XX:-UseBASE64Intrinsics"
     image: hmctsprod.azurecr.io/mi/adf-integration-runtime:dev-d303d19-20260521093101 #{"$imagepolicy": "flux-system:mi-adf-shir-dev"}
     memoryLimits: '4096Mi'
     environment: "stg"
