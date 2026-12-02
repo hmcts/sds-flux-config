@@ -106,7 +106,7 @@ spec:
                     - templateName: "courtfines-private-config"
                       templateDesc: "Agent for trusted Court Fines PR database initialisation"
                       labels: "courtfines-private-config"
-                      templateDisabled: true
+                      templateDisabled: false
                       maxVirtualMachinesLimit: 1
                       retentionStrategy:
                         azureVMCloudRetentionStrategy:
