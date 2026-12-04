@@ -74,7 +74,7 @@ spec:
                             repository: cnp-jenkins-library
           jobs: |
             jobs:
-              - url: https://raw.githubusercontent.com/hmcts/sds-jenkins-config/master/jobdsl/organisations.groovy
+              - url: https://raw.githubusercontent.com/hmcts/sds-jenkins-config/dtspo-36181-use-sds-app-for-sds-seed-job/jobdsl/organisations.groovy
               - script: >
                   pipelineJob('Seed Job') {
                     triggers {
