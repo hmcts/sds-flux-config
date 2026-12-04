@@ -7,7 +7,7 @@ spec:
   releaseName: darts-portal
   values:
     nodejs:
-      image: hmctsprod.azurecr.io/darts/portal:prod-f61583f-20261203115946 # {"$imagepolicy": "flux-system:darts-portal"}
+      image: hmctsprod.azurecr.io/darts/portal:prod-20e0aa0-20261204073626 # {"$imagepolicy": "flux-system:darts-portal"}
       ingressHost: darts.demo.apps.hmcts.net
       environment:
         RESTART_ME: '001'
