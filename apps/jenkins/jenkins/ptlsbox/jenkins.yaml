@@ -88,7 +88,7 @@ spec:
                               github('hmcts/sds-jenkins-config')
                               credentials('hmcts-jenkins-sds')
                             }
-                            branch('master')
+                            branch('dtspo-36181-use-sds-app-for-sds-seed-job')
                           }
                         }
                         scriptPath('jobdsl/Jenkinsfile_seed')
