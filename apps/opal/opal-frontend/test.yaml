@@ -7,7 +7,7 @@ spec:
   releaseName: opal-frontend
   values:
     nodejs:
-      image: hmctsprod.azurecr.io/opal/frontend:pr-3180-4d1e53c-20261023160353 # {"$imagepolicy": "flux-system:opal-frontend-pr"}
+      image: hmctsprod.azurecr.io/opal/frontend:pr-3180-53b9747-20261204130318 # {"$imagepolicy": "flux-system:opal-frontend-pr"}
       enabled: true
       ingressHost: opal-frontend.test.apps.hmcts.net
       environment:
@@ -16,3 +16,5 @@ spec:
         OPAL_API_URL: https://opal-fines-service.test.platform.hmcts.net
         OPAL_FINES_SERVICE_API_URL: https://opal-fines-service.test.platform.hmcts.net
         OPAL_USER_SERVICE_API_URL: https://opal-user-service.test.platform.hmcts.net
+        DYNATRACE_ENABLED: true
+        DYNATRACE_SCRIPT_URL: https://js-cdn.dynatrace.com/jstag/17177a07246/bf24054dsx/4a03186dca98a183_complete.js
