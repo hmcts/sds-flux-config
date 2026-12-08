@@ -8,7 +8,7 @@ spec:
     labels:
       app.kubernetes.io/instance: mi-azure-functions-deployment
       app.kubernetes.io/name: mi-azure-functions-deployment
-    image: hmctsprod.azurecr.io/mi/azure-functions:prod-59132a2-20260915141723 #{"$imagepolicy": "flux-system:mi-azure-functions"}
+    image: hmctsprod.azurecr.io/mi/azure-functions:prod-501f613-20261203194616 #{"$imagepolicy": "flux-system:mi-azure-functions"}
     replicaCount: 4
     memoryLimits: '16384Mi'
     cpuLimits: '8000m'
@@ -22,6 +22,8 @@ spec:
       OPTIC_TOKEN_URL: https://hmcts.icasework.com/token
       ADF_INTEGRATIONRUNTIMENAME: IR-Self-hosted,IR-Self-hosted-2
       TZ: UTC
+      # CVE-2026-114938 (Java4Shell) mitigation - RMI-4154
+      JDK_JAVA_OPTIONS: "-XX:-UseBASE64Intrinsics"
     resourceGroup: "mi-prod-rg"
     subscriptionId: "5ca62022-6aa2-4cee-aaa7-e7536c8d566c"
     managedIdentityClientId: "6ca63ebe-d898-42fb-b5bb-88d67433c78f"
