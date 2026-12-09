@@ -125,7 +125,7 @@ spec:
         OPAL_REDIS_ENABLED: true
         SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
     acknowledgements-xml-generation:
-      enabled: false
+      enabled: true
       environment:
         OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
         OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
