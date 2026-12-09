@@ -7,7 +7,7 @@ spec:
   releaseName: darts-gateway
   values:
     java:
-      image: hmctsprod.azurecr.io/darts/gateway:prod-eda5a22-20261207183531 # {"$imagepolicy": "flux-system:darts-gateway"}
+      image: hmctsprod.azurecr.io/darts/gateway:prod-81d95f1-20261209124553 # {"$imagepolicy": "flux-system:darts-gateway"}
       ingressHost: darts-gateway.demo.platform.hmcts.net
       additionalIngressHosts: ["darts-proxy.demo.platform.hmcts.net"]
       environment:
