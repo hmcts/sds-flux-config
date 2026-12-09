@@ -7,9 +7,10 @@ spec:
   releaseName: pre-api-health-monitor
   values:
     java:
-      image: hmctsprod.azurecr.io/pre/api:staging-9058445-20261209102657 # {"$imagepolicy": "flux-system:stg-pre-api"}
+      image: hmctsprod.azurecr.io/pre/api:staging-549d627-20261209132619 # {"$imagepolicy": "flux-system:stg-pre-api"}
       environment:
         AZURE_RESOURCE_GROUP: pre-stg
         PLATFORM_ENV_TAG: Staging
         HIKARI_POOL_SIZE: 2
-        MEDIAKIND_MONITOR_ENABLED: "true"
+        MEDIAKIND_MONITOR_ENABLED: true
+        MEDIAKIND_MONITOR_TEST_COURT_ID: e04200fc-67e0-457d-99af-6ce27b2cbab1
