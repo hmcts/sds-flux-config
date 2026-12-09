@@ -7,7 +7,7 @@ spec:
   releaseName: pre-api-health-monitor
   values:
     java:
-      image: hmctsprod.azurecr.io/pre/api:staging-9058445-20261209102657 # {"$imagepolicy": "flux-system:stg-pre-api"}
+      image: hmctsprod.azurecr.io/pre/api:staging-a5f6fb2-20261209115949 # {"$imagepolicy": "flux-system:stg-pre-api"}
       environment:
         AZURE_RESOURCE_GROUP: pre-stg
         PLATFORM_ENV_TAG: Staging
