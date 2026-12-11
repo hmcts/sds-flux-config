@@ -140,7 +140,7 @@ spec:
                       modernSCM:
                         scm:
                           github:
-                            credentialsId: hmcts-jenkins-cnp
+                            credentialsId: hmcts-jenkins-sds
                             repoOwner: HMCTS
                             repository: cnp-jenkins-library
                   - name: 'Pipeline'
@@ -150,7 +150,7 @@ spec:
                       modernSCM:
                         scm:
                           github:
-                            credentialsId: hmcts-jenkins-cnp
+                            credentialsId: hmcts-jenkins-sds
                             repoOwner: HMCTS
                             repository: cnp-jenkins-library
           slack: |
@@ -249,6 +249,42 @@ spec:
                           id: "hmcts-jenkins-cnp"
                           owner: "HMCTS"
                           privateKey: "$${hmcts-jenkins-cnp-ghapp}"
+                      - gitHubApp:
+                          appID: "5923940"
+                          description: "GitHub APP Key - SDS"
+                          id: "hmcts-jenkins-sds"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-sds-ghapp}"
+                      - gitHubApp:
+                          appID: "5924254"
+                          description: "GitHub APP Key - SDS 2"
+                          id: "hmcts-jenkins-sds-2"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-sds-2-ghapp}"
+                      - gitHubApp:
+                          appID: "5924315"
+                          description: "GitHub APP Key - SDS 3"
+                          id: "hmcts-jenkins-sds-3"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-sds-3-ghapp}"
+                      - gitHubApp:
+                          appID: "5919449"
+                          description: "GitHub APP Key - SDS allowed branches"
+                          id: "hmcts-jenkins-allowed-branches"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-allowed-branches-ghapp}"
+                      - gitHubApp:
+                          appID: "5919609"
+                          description: "GitHub APP Key - SDS tag verification"
+                          id: "hmcts-jenkins-tag-verification"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-tag-verification-ghapp}"
+                      - gitHubApp:
+                          appID: "5995318"
+                          description: "GitHub APP Key - SDS SSH Terraform fallback"
+                          id: "hmcts-jenkins-ssh-tf-fallback"
+                          owner: "HMCTS"
+                          privateKey: "$${hmcts-jenkins-ssh-tf-fallback-ghapp}"
                       - azureCosmosDB:
                           credentialsId: "jenkins-managed-identity"
                           id: "cosmos-connection"
@@ -275,7 +311,7 @@ spec:
                           git {
                             remote {
                               github('hmcts/sds-jenkins-config')
-                              credentials('hmcts-jenkins-cnp')
+                              credentials('hmcts-jenkins-sds')
                             }
                             branch('master')
                           }
