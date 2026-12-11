@@ -9,5 +9,9 @@ resources:
   - ../sops-secrets
 namespace: opal
 patches:
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
   - path: ../../serviceaccount/stg.yaml
   - path: ../aso/opal-servicebus.yaml
