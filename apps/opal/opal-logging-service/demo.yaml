@@ -22,4 +22,4 @@ spec:
             patch: |
               - op: replace
                 path: /spec/parameters/keyvaultName
-                value: opal-${ENVIRONMENT}${OPAL_ENV}
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}
