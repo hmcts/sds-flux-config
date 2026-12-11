@@ -1,0 +1,7 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opal-logging-service
+  namespace: opal
+spec:
+  releaseName: opal-logging-service-r1c
