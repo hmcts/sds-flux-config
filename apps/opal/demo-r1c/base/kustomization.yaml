@@ -2,7 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../opal-logging-service/demo-base
+  - ../../opal-file-handler-service/demo-base
+  - ../../opal-fines-service/demo-base
+  - ../../opal-frontend/demo-base
+  - ../../opal-maintenance-service/demo-base
+  - ../../opal-rm-frontend/demo-base
+  - ../../opal-user-service/demo-base
 namespace: opal
 nameSuffix: -r1c
 patches:
   - path: ../../opal-logging-service/demo-r1c.yaml
+  - path: ../../opal-file-handler-service/demo-r1c.yaml
+  - path: ../../opal-fines-service/demo-r1c.yaml
+  - path: ../../opal-frontend/demo-r1c.yaml
+  - path: ../../opal-maintenance-service/demo-r1c.yaml
+  - path: ../../opal-rm-frontend/demo-r1c.yaml
+  - path: ../../opal-user-service/demo-r1c.yaml
