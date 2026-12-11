@@ -1,0 +1,7 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opal-file-handler-service
+  namespace: opal
+spec:
+  releaseName: opal-file-handler-service-r1c
