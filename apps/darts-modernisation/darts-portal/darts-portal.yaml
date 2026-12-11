@@ -15,5 +15,5 @@ spec:
   values:
     nodejs:
       replicas: 2
-      image: hmctsprod.azurecr.io/darts/portal:prod-8604620-20261211121502 # {"$imagepolicy": "flux-system:darts-portal"}
+      image: hmctsprod.azurecr.io/darts/portal:prod-0d6fe56-20261211135242 # {"$imagepolicy": "flux-system:darts-portal"}
       disableTraefikTls: true
