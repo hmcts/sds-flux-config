@@ -7,9 +7,8 @@ spec:
   releaseName: opal-logging-service
   values:
     java:
-      ingressHost: opal-logging-service.${OPAL_ENV}.platform.hmcts.net
+      ingressHost: opal-logging-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
       environment:
-        OPAL_ENV: "${OPAL_ENV}"
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/demo
         OPAL_LOGGING_TEST_SUPPORT_ENABLED: true
   postRenderers:
@@ -23,4 +22,4 @@ spec:
             patch: |
               - op: replace
                 path: /spec/parameters/keyvaultName
-                value: opal-${OPAL_ENV}
+                value: opal-${ENVIRONMENT}${OPAL_ENV}

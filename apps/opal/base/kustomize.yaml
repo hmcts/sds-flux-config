@@ -8,7 +8,7 @@ spec:
   postBuild:
     substitute:
       NAMESPACE: "opal"
-      OPAL_ENV: "${ENVIRONMENT}"
+      OPAL_ENV_SUFFIX: ""
       TEAM_AAD_GROUP_ID: "e6e67c03-3a16-4881-a8c6-290ba01a9a99"
       TEAM_NOTIFICATION_CHANNEL: "opal-builds"
       WI_NAME: opal

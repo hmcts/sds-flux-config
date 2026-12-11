@@ -9,4 +9,4 @@ spec:
     - name: opal
   postBuild:
     substitute:
-      OPAL_ENV: "demo-r1c"
+      OPAL_ENV_SUFFIX: "-r1c"
