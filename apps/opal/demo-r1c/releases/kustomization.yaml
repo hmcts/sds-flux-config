@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../opal-logging-service/demo-base
+namespace: opal
+nameSuffix: ${OPAL_ENV_SUFFIX}
+patches:
+  - path: ../../opal-logging-service/demo-r1c.yaml
+  - path: workload-identity-post-renderer.yaml
+    target:
+      kind: HelmRelease
