@@ -5,6 +5,10 @@ resources:
 namespace: opal
 nameSuffix: ${OPAL_ENV_SUFFIX}
 patches:
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
   - path: ../../opal-logging-service/demo-r1c.yaml
   - path: workload-identity-post-renderer.yaml
     target:

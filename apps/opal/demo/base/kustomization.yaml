@@ -13,6 +13,10 @@ resources:
   - ../../opal-maintenance-service/opal-maintenance-service.yaml
 namespace: opal
 patches:
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
   - path: ../../serviceaccount/demo.yaml
   - path: ../../opal-frontend/demo.yaml
   - path: ../../opal-rm-frontend/demo.yaml

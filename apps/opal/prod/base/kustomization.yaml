@@ -12,6 +12,10 @@ resources:
   - ../../../base/slack-provider/prod
 namespace: opal
 patches:
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
   - path: ../../serviceaccount/prod.yaml
   - path: ../../opal-fines-service/prod.yaml
   - path: ../../opal-logging-service/prod.yaml
