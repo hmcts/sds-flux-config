@@ -1,0 +1,7 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opal-frontend
+  namespace: opal
+spec:
+  releaseName: opal-frontend-r1c
