@@ -4,4 +4,9 @@ metadata:
   name: opal-logging-service
   namespace: opal
 spec:
-  releaseName: opal-logging-service-r1c
+  releaseName: opal-logging-service${OPAL_ENV_SUFFIX}
+  values:
+    java:
+      saEnabled: false
+      customServiceAccountName: opal${OPAL_ENV_SUFFIX}
+      useWorkloadIdentity: true
