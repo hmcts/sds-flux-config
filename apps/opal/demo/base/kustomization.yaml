@@ -7,17 +7,20 @@ resources:
   - ../../opal-rm-frontend/opal-rm-frontend.yaml
   - ../../opal-fines-service/opal-fines-service.yaml
   - ../../opal-logging-service/demo-base
-  - ../../opal-file-handler-service/opal-file-handler-service.yaml
+  - ../../opal-file-handler-service/demo-base
   - ../../opal-legacy-db-stub/opal-legacy-db-stub.yaml
   - ../../opal-user-service/opal-user-service.yaml
   - ../../opal-maintenance-service/opal-maintenance-service.yaml
 namespace: opal
 patches:
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
   - path: ../../serviceaccount/demo.yaml
   - path: ../../opal-frontend/demo.yaml
   - path: ../../opal-rm-frontend/demo.yaml
   - path: ../../opal-fines-service/demo.yaml
-  - path: ../../opal-file-handler-service/demo.yaml
   - path: ../../opal-legacy-db-stub/demo.yaml
   - path: ../../opal-user-service/demo.yaml
   - path: ../../opal-maintenance-service/demo.yaml
