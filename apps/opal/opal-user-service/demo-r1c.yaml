@@ -4,4 +4,10 @@ metadata:
   name: opal-user-service
   namespace: opal
 spec:
-  releaseName: opal-user-service-r1c
+  releaseName: opal-user-service${OPAL_ENV_SUFFIX}
+  values:
+    java: &workloadIdentity
+      saEnabled: false
+      customServiceAccountName: opal${OPAL_ENV_SUFFIX}
+      useWorkloadIdentity: true
+    user-role-mapping-refresh: *workloadIdentity

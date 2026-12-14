@@ -4,4 +4,9 @@ metadata:
   name: opal-rm-frontend
   namespace: opal
 spec:
-  releaseName: opal-rm-frontend-r1c
+  releaseName: opal-rm-frontend${OPAL_ENV_SUFFIX}
+  values:
+    nodejs:
+      saEnabled: false
+      customServiceAccountName: opal${OPAL_ENV_SUFFIX}
+      useWorkloadIdentity: true
