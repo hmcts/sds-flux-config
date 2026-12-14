@@ -1,0 +1,12 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opal-maintenance-service
+  namespace: opal
+spec:
+  releaseName: opal-maintenance-service${OPAL_ENV_SUFFIX}
+  values:
+    java:
+      saEnabled: false
+      customServiceAccountName: opal${OPAL_ENV_SUFFIX}
+      useWorkloadIdentity: true

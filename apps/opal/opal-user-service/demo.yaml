@@ -7,9 +7,26 @@ spec:
   releaseName: opal-user-service
   values:
     java:
-      ingressHost: opal-user-service.demo.platform.hmcts.net
+      ingressHost: opal-user-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
       environment:
+        OPAL_ENV_SUFFIX: "${OPAL_ENV_SUFFIX}"
         DUMMY_VAR: 0
-        OPAL_FRONTEND_URL: https://opal-frontend.demo.apps.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.demo.apps.hmcts.net
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/demo
         OPAL_LEGACY_GATEWAY_URL: https://cloudgobgateway.test.platform.hmcts.net/opal
+    user-role-mapping-refresh:
+      environment:
+        OPAL_ENV_SUFFIX: "${OPAL_ENV_SUFFIX}"
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.demo.apps.hmcts.net
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}
