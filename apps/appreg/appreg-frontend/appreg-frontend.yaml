@@ -16,5 +16,5 @@ spec:
   values:
     nodejs:
       replicas: 2
-      image: hmctsprod.azurecr.io/appreg/frontend:prod-1c39d21-20261217095224 # {"$imagepolicy": "flux-system:appreg-frontend"}
+      image: hmctsprod.azurecr.io/appreg/frontend:prod-f24bc8c-20261217113923 # {"$imagepolicy": "flux-system:appreg-frontend"}
       disableTraefikTls: true
