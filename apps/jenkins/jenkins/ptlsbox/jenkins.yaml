@@ -48,6 +48,30 @@ spec:
             tag: 1.30.9
       JCasC:
         configScripts:
+          jobs: |
+            jobs:
+              - url: https://raw.githubusercontent.com/hmcts/sds-jenkins-config/master/jobdsl/organisations.groovy
+              - script: >
+                  pipelineJob('Seed Job') {
+                    triggers {
+                      cron('H 8,11,14,17 * * 1-5')
+                    }
+                    definition {
+                      cpsScm {
+                        scm {
+                          git {
+                            remote {
+                              github('hmcts/sds-jenkins-config')
+                              credentials('hmcts-jenkins-sds')
+                            }
+                            branch('merge-queue-support')
+                          }
+                        }
+                        scriptPath('jobdsl/Jenkinsfile_seed')
+                        lightweight(true)
+                      }
+                    }
+                  }
           welcome-message: |
             jenkins:
               systemMessage: >-
