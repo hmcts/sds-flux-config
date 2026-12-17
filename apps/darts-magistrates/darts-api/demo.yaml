@@ -7,7 +7,7 @@ spec:
   releaseName: darts-magistrates-api
   values:
     java:
-      image: hmctsprod.azurecr.io/darts/api:pr-3515-bd243ec-20261217115731
+      image: hmctsprod.azurecr.io/darts/api:pr-3515-f07acdb-20261217142619
       ingressHost: darts-magistrates-api.demo.platform.hmcts.net
       environment:
         DARTS_GATEWAY_URL: http://darts-magistrates-gateway.demo.platform.hmcts.net
