@@ -50,7 +50,7 @@ spec:
         configScripts:
           jobs: |
             jobs:
-              - url: https://raw.githubusercontent.com/hmcts/sds-jenkins-config/master/jobdsl/organisations.groovy
+              - url: https://raw.githubusercontent.com/hmcts/sds-jenkins-config/merge-queue-suppport/jobdsl/organisations.groovy
               - script: >
                   pipelineJob('Seed Job') {
                     triggers {
@@ -64,7 +64,7 @@ spec:
                               github('hmcts/sds-jenkins-config')
                               credentials('hmcts-jenkins-sds')
                             }
-                            branch('merge-queue-support')
+                            branch('master')
                           }
                         }
                         scriptPath('jobdsl/Jenkinsfile_seed')
