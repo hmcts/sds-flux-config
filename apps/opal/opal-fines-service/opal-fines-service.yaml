@@ -17,3 +17,5 @@ spec:
     java:
       image: hmctsprod.azurecr.io/opal/fines-service:prod-e5150c6-20261217191444 # {"$imagepolicy": "flux-system:opal-fines-service"}
       disableTraefikTls: true
+    ant-csv-file-generation:
+      image: hmctsprod.azurecr.io/opal/fines-service:prod-e5150c6-20261217191444 # {"$imagepolicy": "flux-system:opal-fines-service"}

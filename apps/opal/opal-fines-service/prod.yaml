@@ -74,3 +74,14 @@ spec:
         SERVER_TOMCAT_ACCESSLOG_ROTATE: "false"
         SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
         SERVER_TOMCAT_ACCESSLOG_PATTERN: 'opal_http method=%m path=%U status=%s request_if_match="%{If-Match}i" response_etag="%{ETag}o"'
+    ant-csv-file-generation:
+      enabled: true
+      environment:
+        OPAL_FRONTEND_URL: https://opal-frontend.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service.platform.hmcts.net
+        TESTING_SUPPORT_ENDPOINTS_ENABLED: false
+        FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs
+        SERVICEBUS_PROTOCOL: amqps
+        LAUNCH_DARKLY_ENABLED: true
+        OPAL_REDIS_ENABLED: true
+        SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
