@@ -7,6 +7,8 @@ spec:
   releaseName: darts-api
   values:
     java:
+      cpuRequests: '500m'
+      memoryRequests: '2G'
       # image: hmctsprod.azurecr.io/darts/api:pr-3485-3000867-20261102175348 # {"$imagepolicy": "flux-system:darts-api-ithc"}
       ingressHost: darts-api.ithc.platform.hmcts.net
       environment:
