@@ -7,7 +7,20 @@ spec:
   releaseName: opal-maintenance-service
   values:
     java:
-      ingressHost: opal-maintenance-service.staging.platform.hmcts.net
+      ingressHost: opal-maintenance-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
       environment:
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_RM_FRONTEND_URL: https://opal-rm-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}

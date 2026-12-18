@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../opal-logging-service/stg-base
+  - ../../opal-file-handler-service/stg-base
+  - ../../opal-fines-service/stg-base
+  - ../../opal-frontend/stg-base
+  - ../../opal-maintenance-service/stg-base
+  - ../../opal-rm-frontend/stg-base
+  - ../../opal-user-service/stg-base
+namespace: opal
+nameSuffix: ${OPAL_ENV_SUFFIX}
+patches:
+  # Reuse the environment-independent release and workload-identity overrides.
+  - path: ../../base/helm-values.yaml
+    target:
+      kind: HelmRelease
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
+  - path: ../../opal-logging-service/demo-r1c.yaml
+  - path: ../../opal-file-handler-service/demo-r1c.yaml
+  - path: ../../opal-fines-service/demo-r1c.yaml
+  - path: ../../opal-frontend/demo-r1c.yaml
+  - path: ../../opal-maintenance-service/demo-r1c.yaml
+  - path: ../../opal-rm-frontend/demo-r1c.yaml
+  - path: ../../opal-user-service/demo-r1c.yaml
+  - path: ../../base/workload-identity-post-renderer.yaml
+    target:
+      kind: HelmRelease

@@ -1,0 +1,17 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: opal-stg-ptl
+  namespace: flux-system
+spec:
+  path: ./apps/opal/stg-ptl/base
+  # Supply the client ID of opal-ptl-stg-mi before enabling reconciliation.
+  suspend: true
+  dependsOn:
+    - name: opal
+  postBuild:
+    substitute:
+      NAMESPACE: "opal"
+      WI_NAME: "opal-ptl"
+      OPAL_ENV_SUFFIX: "-ptl"
+      OPAL_MI_CLIENT_ID: ""
