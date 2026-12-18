@@ -8,7 +8,7 @@ spec:
   values:
     nodejs:
       ingressHost: pre-portal.test.platform.hmcts.net
-      image: hmctsprod.azurecr.io/pre/portal:prod-dd9e02d-20261218073628 # {"$imagepolicy": "flux-system:pre-portal"}
+      image: hmctsprod.azurecr.io/pre/portal:prod-d8b0386-20261218080026 # {"$imagepolicy": "flux-system:pre-portal"}
       environment:
         PRE_API_URL: https://sds-api-mgmt.test.platform.hmcts.net/pre-api
         PORTAL_URL: https://pre-portal.test.platform.hmcts.net
