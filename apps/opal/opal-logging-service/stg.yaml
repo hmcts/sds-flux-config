@@ -7,8 +7,20 @@ spec:
   releaseName: opal-logging-service
   values:
     java:
-      ingressHost: opal-logging-service.staging.platform.hmcts.net
+      ingressHost: opal-logging-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
       environment:
         RESTART_FLAG: 0
         OPAL_LOGGING_TEST_SUPPORT_ENABLED: true
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}

@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Identity templates are parameterized and shared with the demo secondary release.
+  - ../../demo-r1c/identity
+  - ../releases
+namespace: opal

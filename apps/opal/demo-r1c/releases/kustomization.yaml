@@ -22,6 +22,6 @@ patches:
   - path: ../../opal-maintenance-service/demo-r1c.yaml
   - path: ../../opal-rm-frontend/demo-r1c.yaml
   - path: ../../opal-user-service/demo-r1c.yaml
-  - path: workload-identity-post-renderer.yaml
+  - path: ../../base/workload-identity-post-renderer.yaml
     target:
       kind: HelmRelease

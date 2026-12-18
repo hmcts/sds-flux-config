@@ -7,18 +7,18 @@ spec:
   releaseName: opal-file-handler-service
   values:
     java:
-      ingressHost: opal-file-handler-service.staging.platform.hmcts.net
+      ingressHost: opal-file-handler-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
       environment:
         DUMMY_VAR: 0
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: true
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
     bt-eckoh-report:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -28,8 +28,8 @@ spec:
     caps-report:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -39,8 +39,8 @@ spec:
     natwest-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -50,8 +50,8 @@ spec:
     allpay-file-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -61,8 +61,8 @@ spec:
     barclaycard-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -72,8 +72,8 @@ spec:
     bt-eckoh-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -83,8 +83,8 @@ spec:
     dwp-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -94,8 +94,8 @@ spec:
     jacobs-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -105,8 +105,8 @@ spec:
     cder-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
@@ -116,11 +116,23 @@ spec:
     marston-transfer:
       enabled: true
       environment:
-        OPAL_FRONTEND_URL: https://opal-frontend.staging.apps.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+        OPAL_FRONTEND_URL: https://opal-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         TESTING_SUPPORT_ENDPOINTS_ENABLED: false
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         SERVICEBUS_PROTOCOL: amqps
         LAUNCH_DARKLY_ENABLED: true
         OPAL_REDIS_ENABLED: true
         SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}

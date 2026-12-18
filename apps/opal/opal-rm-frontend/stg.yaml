@@ -7,11 +7,23 @@ spec:
   releaseName: opal-rm-frontend
   values:
     nodejs:
-      ingressHost: opal-rm-frontend.staging.apps.hmcts.net
+      ingressHost: opal-rm-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
       environment:
         DUMMY_VAR: 0
-        FRONTEND_HOSTNAME: https://opal-rm-frontend.staging.apps.hmcts.net
-        OPAL_API_URL: https://opal-maintenance-service.staging.platform.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
-        OPAL_MAINTENANCE_SERVICE_API_URL: https://opal-maintenance-service.staging.platform.hmcts.net
+        FRONTEND_HOSTNAME: https://opal-rm-frontend${OPAL_ENV_SUFFIX}.staging.apps.hmcts.net
+        OPAL_API_URL: https://opal-maintenance-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
+        OPAL_MAINTENANCE_SERVICE_API_URL: https://opal-maintenance-service${OPAL_ENV_SUFFIX}.staging.platform.hmcts.net
         FEATURES_IP_LOGGING_ENABLED: true
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}
