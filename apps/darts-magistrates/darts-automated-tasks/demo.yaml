@@ -7,7 +7,7 @@ spec:
   releaseName: darts-magistrates-automated-tasks
   values:
     java:
-      image: hmctsprod.azurecr.io/darts/api:pr-3573-ab8526e-20261218164840
+      # image: hmctsprod.azurecr.io/darts/api:pr-3573-ab8526e-20261218164840
       environment:
         DARTS_GATEWAY_URL: http://darts-magistrates-gateway.demo.platform.hmcts.net
         DARTS_PORTAL_URL: https://darts-magistrates.demo.apps.hmcts.net
