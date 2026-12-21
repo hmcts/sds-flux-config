@@ -8,8 +8,9 @@ spec:
   values:
     java:
       # Uncomment and edit the line below to fix the environment at a specific image
-      image: hmctsprod.azurecr.io/juror/api:pr-1374-8505aae-20261204164504 # {"$imagepolicy": "flux-system:juror-api-pr"}
+      image: hmctsprod.azurecr.io/juror/api:pr-1400-fd19db7-20261217125602 # {"$imagepolicy": "flux-system:juror-api-pr"}
       ingressHost: juror-api.ithc.platform.hmcts.net
       environment:
         RUN_DB_MIGRATION_ON_STARTUP: true
         RESTART_ME: 2
+        ENTRA_INVITE_REDIRECT_URL: https://juror-er.ithc.apps.hmcts.net

@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - serviceaccount.yaml
+  - ../../../base/workload-identity/workload-identity-ua-identity.yaml
+  - ../../../base/workload-identity/workload-identity-federated-credential.yaml
+patches:
+  - target:
+      kind: FederatedIdentityCredential
+    patch: |-
+      - op: replace
+        path: /spec/subject
+        value: system:serviceaccount:${NAMESPACE}:opal${OPAL_ENV_SUFFIX}

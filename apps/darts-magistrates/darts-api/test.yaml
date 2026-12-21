@@ -11,7 +11,7 @@ spec:
       autoscaling:
         enabled: false
         maxReplicas: 4
-      # image: hmctsprod.azurecr.io/darts/api:pr-3291-dad792e-20260715093936
+      # image: hmctsprod.azurecr.io/darts/api:pr-3515-f07acdb-20261217142619
       ingressHost: darts-magistrates-api.test.platform.hmcts.net
       environment:
         DARTS_GATEWAY_URL: http://darts-magistrates-gateway.test.platform.hmcts.net

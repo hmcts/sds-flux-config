@@ -7,12 +7,26 @@ spec:
   releaseName: opal-frontend
   values:
     nodejs:
-      ingressHost: opal-frontend.demo.apps.hmcts.net
+      ingressHost: opal-frontend${OPAL_ENV_SUFFIX}.demo.apps.hmcts.net
       environment:
+        OPAL_ENV_SUFFIX: "${OPAL_ENV_SUFFIX}"
+        OPAL_FILE_HANDLING_SERVICE_API_URL: https://opal-file-handler-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
         DUMMY_VAR: 2
-        FRONTEND_HOSTNAME: https://opal-frontend.demo.apps.hmcts.net
-        OPAL_API_URL: https://opal-fines-service.demo.platform.hmcts.net
-        OPAL_FINES_SERVICE_API_URL: https://opal-fines-service.demo.platform.hmcts.net
-        OPAL_USER_SERVICE_API_URL: https://opal-user-service.demo.platform.hmcts.net
+        FRONTEND_HOSTNAME: https://opal-frontend${OPAL_ENV_SUFFIX}.demo.apps.hmcts.net
+        OPAL_API_URL: https://opal-fines-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
+        OPAL_FINES_SERVICE_API_URL: https://opal-fines-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
+        OPAL_USER_SERVICE_API_URL: https://opal-user-service${OPAL_ENV_SUFFIX}.demo.platform.hmcts.net
         DYNATRACE_ENABLED: true
         DYNATRACE_SCRIPT_URL: https://js-cdn.dynatrace.com/jstag/17177a07246/bf24054dsx/4a03186dca98a183_complete.js
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: secrets-store.csi.x-k8s.io
+              version: v1
+              kind: SecretProviderClass
+              name: ".*-opal"
+            patch: |
+              - op: replace
+                path: /spec/parameters/keyvaultName
+                value: opal${OPAL_ENV_SUFFIX}-${ENVIRONMENT}
