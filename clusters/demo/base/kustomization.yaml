@@ -16,12 +16,17 @@ resources:
   - ../../../apps/pre/base/kustomize.yaml
   - ../../../apps/juror/base/kustomize.yaml
   - ../../../apps/opal/base/kustomize.yaml
+  - ../../../apps/opal/demo-r1c/kustomize.yaml
   - ../../../apps/courtfines/base/kustomize.yaml
   - ../../../apps/appreg/base/kustomize.yaml
   - ../../../apps/pdda/base/kustomize.yaml
   - ../../../apps/rota/base/kustomize.yaml
 patches:
   - path: ../../../apps/base/kustomize.yaml
+    target:
+      kind: Kustomization
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
+  - path: ../../../apps/base/java4shell-mitigation-patch.yaml
     target:
       kind: Kustomization
       annotationSelector: hmcts.github.com/kustomize-defaults != disabled

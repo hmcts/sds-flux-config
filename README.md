@@ -6,6 +6,19 @@
 
 Please follow [cnp-flux-config](https://github.com/hmcts/cnp-flux-config) for documentation as both repos use `Flux` tool.
 
+## Jenkins GitHub Apps
+
+Jenkins GitHub App credentials are configured in [apps/jenkins/jenkins/jenkins.yaml](apps/jenkins/jenkins/jenkins.yaml). App IDs and private-key secrets are supplied through Jenkins/JCasC variables.
+
+| Jenkins credential | Usage |
+| --- | --- | --- |
+| `hmcts-jenkins-sds` | Retrieves the SDS `Infrastructure` and `Pipeline` Jenkins shared libraries and checks out `sds-jenkins-config` for the SDS seed job |
+| `hmcts-jenkins-sds-2` | Secondary SDS GitHub App credential |
+| `hmcts-jenkins-sds-3` | Tertiary SDS GitHub App credential |
+| `hmcts-jenkins-allowed-branches` | Checks allowed library branches |
+| `hmcts-jenkins-tag-verification` | Verifies library tags |
+| `hmcts-jenkins-ssh-tf-fallback` | SSH-to-HTTPS fallback for Terraform module downloads |
+
 ## Encrypting Secrets With Sops
 
 Secrets can be stored in this repository but they must be encrypted using the SOPS tool.

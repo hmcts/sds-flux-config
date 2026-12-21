@@ -1,0 +1,12 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opal-frontend
+  namespace: opal
+spec:
+  releaseName: opal-frontend${OPAL_ENV_SUFFIX}
+  values:
+    nodejs:
+      saEnabled: false
+      customServiceAccountName: opal${OPAL_ENV_SUFFIX}
+      useWorkloadIdentity: true

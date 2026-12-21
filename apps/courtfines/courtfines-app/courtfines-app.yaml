@@ -16,5 +16,5 @@ spec:
   values:
     nodejs:
       replicas: 2
-      image: hmctsprod.azurecr.io/courtfines/app:prod-defb370-20261116090755 # {"$imagepolicy": "flux-system:courtfines-app"}
+      image: hmctsprod.azurecr.io/courtfines/app:prod-6f5d5ad-20261215143504 # {"$imagepolicy": "flux-system:courtfines-app"}
       disableTraefikTls: true

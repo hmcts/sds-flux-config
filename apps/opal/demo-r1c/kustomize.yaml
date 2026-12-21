@@ -1,0 +1,15 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: opal-demo-r1c
+  namespace: flux-system
+spec:
+  path: ./apps/opal/demo-r1c/base
+  dependsOn:
+    - name: opal
+  postBuild:
+    substitute:
+      NAMESPACE: "opal"
+      WI_NAME: "opal-r1c"
+      OPAL_ENV_SUFFIX: "-r1c"
+      OPAL_MI_CLIENT_ID: "28aeb5fe-5ff2-4861-b5eb-c054acfc46d5"

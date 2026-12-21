@@ -1,0 +1,17 @@
+# The chart reads CSI identity from the namespace-named ServiceAccount.
+# Append the R1C identity override while retaining the inherited vault patch.
+- op: add
+  path: /spec/postRenderers/0/kustomize/patches/-
+  value:
+    target:
+      group: secrets-store.csi.x-k8s.io
+      version: v1
+      kind: SecretProviderClass
+      name: ".*-opal"
+    patch: |
+      - op: add
+        path: /spec/parameters/clientID
+        value: "${OPAL_MI_CLIENT_ID}"
+      - op: add
+        path: /spec/parameters/usePodIdentity
+        value: "false"
