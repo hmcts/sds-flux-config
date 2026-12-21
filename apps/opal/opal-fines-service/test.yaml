@@ -13,7 +13,7 @@ spec:
         DUMMY_VAR: 1
         OPAL_FRONTEND_URL: https://opal-frontend.test.apps.hmcts.net
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/perfTest
-    allpay_file_generation:
+    allpay-out-file-generation:
       enabled: false
       environment:
         RUN_DB_MIGRATION_ON_STARTUP: true

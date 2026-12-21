@@ -17,5 +17,5 @@ spec:
     java:
       image: hmctsprod.azurecr.io/opal/fines-service:prod-81f14ec-20261221111426 # {"$imagepolicy": "flux-system:opal-fines-service"}
       disableTraefikTls: true
-    allpay_file_generation:
+    allpay-out-file-generation:
       image: hmctsprod.azurecr.io/opal/fines-service:prod-e5150c6-20261217191444 # {"$imagepolicy": "flux-system:opal-fines-service"}

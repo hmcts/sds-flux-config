@@ -16,7 +16,7 @@ spec:
         FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
         REFDATA_CONSUMER_ENABLED: true
         SERVICEBUS_FULLY_QUALIFIED_NAMESPACE: opal-servicebus-stg.servicebus.windows.net
-    allpay_file_generation:
+    allpay-out-file-generation:
       enabled: false
       environment:
         RUN_DB_MIGRATION_ON_STARTUP: true
