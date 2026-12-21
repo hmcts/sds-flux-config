@@ -98,14 +98,6 @@
         alias: ARM_SERVICE_ENTITLEMENT
       - name: ArmStorageAccountName
         alias: ARM_STORAGE_ACCOUNT_NAME
-      - name: CvpStorageAccountName
-        alias: CVP_STORAGE_ACCOUNT_NAME
-      - name: CvpContainerName
-        alias: CVP_CONTAINER_NAME
-      - name: CarStorageAccountName
-        alias: CAR_STORAGE_ACCOUNT_NAME
-      - name: CarContainerName
-        alias: CAR_CONTAINER_NAME
 - op: add
   path: "/spec/values/function/keyVaults"
   value:
