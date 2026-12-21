@@ -34,8 +34,6 @@ spec:
         SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
         SERVICEBUS_PROTOCOL: amqps
         SERVICEBUS_FULLY_QUALIFIED_NAMESPACE: opal-servicebus-demo.servicebus.windows.net
-
-
   postRenderers:
     - kustomize:
         patches:
