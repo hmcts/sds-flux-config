@@ -1,5 +1,5 @@
 # The chart reads CSI identity from the namespace-named ServiceAccount.
-# Append the R1C identity override while retaining the inherited vault patch.
+# Append the release's identity override while retaining the inherited vault patch.
 - op: add
   path: /spec/postRenderers/0/kustomize/patches/-
   value:
