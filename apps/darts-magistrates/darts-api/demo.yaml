@@ -7,7 +7,7 @@ spec:
   releaseName: darts-magistrates-api
   values:
     java:
-      # image: hmctsprod.azurecr.io/darts/api:pr-3515-f07acdb-20261217142619
+      image: hmctsprod.azurecr.io/darts/api:pr-3573-ab8526e-20261218164840
       ingressHost: darts-magistrates-api.demo.platform.hmcts.net
       environment:
         DARTS_GATEWAY_URL: http://darts-magistrates-gateway.demo.platform.hmcts.net
@@ -28,6 +28,17 @@ spec:
         ARM_RPO_FEATURE_FLAG_LOGS_ENABLED: true
         ARM_RPO_TOTAL_CATCHUP_HOURS: 25
         ARM_API_VERSION: v5_2
+      keyVaults:
+        "darts":
+          secrets:
+            - name: CvpStorageAccountName
+              alias: CVP_STORAGE_ACCOUNT_NAME
+            - name: CvpContainerName
+              alias: CVP_CONTAINER_NAME
+            - name: CarStorageAccountName
+              alias: CAR_STORAGE_ACCOUNT_NAME
+            - name: CarContainerName
+              alias: CAR_CONTAINER_NAME
     function:
       # image: hmctsprod.azurecr.io/darts/api:pr-3397-a16abb3-20260929172656
       environment:
