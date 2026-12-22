@@ -9,7 +9,7 @@ spec:
     java:
       cpuRequests: '500m'
       memoryRequests: '2G'
-      # image: hmctsprod.azurecr.io/darts/api:pr-3515-f07acdb-20261217142619
+      image: hmctsprod.azurecr.io/darts/api:pr-3576-2361683-20261221132213
       ingressHost: darts-magistrates-api.ithc.platform.hmcts.net
       environment:
         DARTS_GATEWAY_URL: http://darts-magistrates-gateway.ithc.platform.hmcts.net
